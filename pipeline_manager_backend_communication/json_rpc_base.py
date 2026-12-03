@@ -187,7 +187,7 @@ class JSONRPCBase:
         sid = sid if sid else self.__context_sid.get(None)
         if sid:
             key = self._get_key(data)
-            if key in data and data[key]:
+            if key in data and data[key] is not None:
                 data[key] = {
                     'sid': sid,
                     key: data[key]
